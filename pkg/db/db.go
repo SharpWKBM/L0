@@ -11,7 +11,7 @@ func Connect() (*sql.DB, error) {
 	host := "localhost"
 	port := 5432
 	user := "postgres"
-	password := "password"
+	password := "01122110"
 	dbname := "orders_db"
 
 	psql := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s sslmode=disable",
