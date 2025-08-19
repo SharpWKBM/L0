@@ -11,7 +11,9 @@ type Cache struct {
 }
 
 func NewCache() *Cache {
-	return &Cache{data: make(map[string]models.Order)}
+	return &Cache{
+		data: make(map[string]models.Order),
+	}
 }
 
 func (c *Cache) Get(id string) (models.Order, bool) {

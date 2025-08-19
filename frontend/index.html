@@ -1,0 +1,25 @@
+<h2>Add Order</h2>
+<textarea id="orderJson" rows="10" cols="50" placeholder="Вставте Json заказа сюда"></textarea>
+<button onclick="createOrder()">Create Order</button>
+<pre id="createResult"></pre>
+
+<script>
+async function createOrder() {
+  const json = document.getElementById("orderJson").value;
+  const res = await fetch("/api/order", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: json
+  });
+
+  const resultEl = document.getElementById("createResult");
+  if (!res.ok) {
+    const text = await res.text();
+    resultEl.textContent = "Ошибка: " + text;
+    return;
+  }
+
+  const order = await res.json();
+  resultEl.textContent = "Заказ создан:\n" + JSON.stringify(order, null, 2);
+}
+</script>
